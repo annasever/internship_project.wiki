@@ -30,6 +30,7 @@ bash docker_inst.sh
 ```
 cd internship_project/
 vim Dockerfile
+
 FROM gradle:7.2-jdk11 AS build
 WORKDIR /app
 COPY . .
@@ -60,6 +61,7 @@ CMD ["catalina.sh", "run"]
 ## Step 5: Create and Edit Frontend Dockerfile
 ```
 vim frontend/Dockerfile
+
 FROM node:14
 WORKDIR /app/frontend
 COPY frontend/package*.json ./
@@ -71,6 +73,7 @@ CMD ["npm", "start"]
 ## Step 6: Create and Edit Docker Compose File
 ```
 vim docker-compose.yml
+
 version: '3.8'
 
 services:
@@ -136,6 +139,7 @@ volumes:
 ## Step 7: Create and Edit Environment File
 ```
 vim .env
+
 # Postgres Configuration
 POSTGRES_DB=database
 POSTGRES_USER=user
@@ -154,11 +158,13 @@ REACT_APP_API_BASE_URL=http://3.126.106.227:8080/
 ## Step 8: Update .gitignore
 ```
 vim .gitignore
+
 .env
 ```
 ## Step 9: Configure Hibernate
 ```
 vim src/main/resources/hibernate.properties
+
 hibernate.connection.url=jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
 hibernate.connection.username=${POSTGRES_USER}
 hibernate.connection.password=${POSTGRES_PASSWORD}
@@ -166,11 +172,13 @@ hibernate.connection.password=${POSTGRES_PASSWORD}
 ## Step 10: Configure Cache
 ```
 vim src/main/resources/cache.properties
+
 redis.address = redis://redis:${REDIS_PORT}
 ```
 ## Step 11: Configure MongoDB
 ```
 vim src/main/resources/mongo.properties
+
 mongo.local.current.database=${MONGO_INITDB_DATABASE}
 ```
 ## Step 12: Launch Docker Containers and Verify the Status of the Containers
