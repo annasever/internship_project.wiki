@@ -187,3 +187,42 @@ mongo.local.current.database=${MONGO_INITDB_DATABASE}
 docker-compose up --build -d
 docker-compose ps -a
 ```
+## Step 13: Install Nginx
+```
+sudo apt-get update
+sudo apt-get install nginx
+```
+## Step 14: Configure Nginx as a Load Balancer
+Edit the Nginx configuration file to set up load balancing.
+```
+sudo vim /etc/nginx/sites-available/class_schedule
+
+server {
+    listen 80;
+    server_name localhost;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /api {
+        proxy_pass http://localhost:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+}
+
+nginx -t
+sudo ln -s /etc/nginx/sites-available/class_schedule /etc/nginx/sites-enabled/
+sudo rm /etc/nginx/sites-enabled/default
+sudo systemctl restart nginx
+sudo systemctl enable nginx
+```
+
