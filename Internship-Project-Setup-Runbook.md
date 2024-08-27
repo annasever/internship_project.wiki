@@ -11,6 +11,7 @@ git clone git@github.com:mentorchita/internship_project.git
 ## Step 3: Install Docker
 ```
 vim docker_inst.sh
+
 sudo apt-get update
 sudo apt-get install ca-certificates curl
 sudo install -m 0755 -d /etc/apt/keyrings
