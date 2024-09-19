@@ -192,8 +192,8 @@ docker-compose ps -a
 sudo apt-get update
 sudo apt-get install nginx
 ```
-## Step 14: Configure Nginx as a Load Balancer
-Edit the Nginx configuration file to set up load balancing.
+## Step 14: Configure Nginx as a Reverse Proxy
+Edit the Nginx configuration file to set up Reverse Proxy.
 ```
 sudo vim /etc/nginx/sites-available/class_schedule
 
